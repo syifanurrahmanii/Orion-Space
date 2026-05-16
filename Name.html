@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Name Generator - OrionSpace</title>
+    <style>
+        body {
+            background: #050a18;
+            color: white;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .generator-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            border: 1px solid #4a90e2;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(74, 144, 226, 0.3);
+            width: 90%;
+            max-width: 400px;
+        }
+
+        input {
+            width: 80%;
+            padding: 12px;
+            margin-top: 20px;
+            border-radius: 10px;
+            border: 1px solid #4a90e2;
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            text-align: center;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: #4a90e2;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #357abd;
+            transform: scale(1.05);
+        }
+
+        #nameResult {
+            margin-top: 30px;
+            font-size: 1.5rem;
+            color: #ffde59;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 222, 89, 0.5);
+            min-height: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="generator-card">
+        <h2>🛸 Space Identity</h2>
+        <p>Temukan namamu di galaksi lain!</p>
+        
+        <input type="text" id="userInput" placeholder="Ketik namamu di sini...">
+        <br>
+        <button onclick="generateSpaceName()">Dapatkan Nama!</button>
+
+        <div id="nameResult"></div>
+        <p id="description" style="font-size: 0.8rem; margin-top: 10px; opacity: 0.7;"></p>
+    </div>
+
+    <script>
+        function generateSpaceName() {
+            const inputEl = document.getElementById("userInput");
+            const resultEl = document.getElementById("nameResult");
+            const descEl = document.getElementById("description");
+            
+            const name = inputEl.value.trim();
+            if (name.length === 0) {
+                resultEl.innerText ="Masukkan namamu!";
+                return;
+            }
+
+            // Database Kata Depan (Berdasarkan Huruf Depan)
+            const prefixes = {
+                'A': 'Nova', 'B': 'Zodiac', 'C': 'Cosmo', 'D': 'Draco', 'E': 'Eclipse',
+                'F': 'Flare', 'G': 'Galaxio', 'H': 'Hyperion', 'I': 'Ion', 'J': 'Jupiter',
+                'K': 'Kepler', 'L': 'Lunar', 'M': 'Meteor', 'N': 'Nebula', 'O': 'Orion',
+                'P': 'Photon', 'Q': 'Quasar', 'R': 'Radian', 'S': 'Stellar', 'T': 'Titan',
+                'U': 'Umbra', 'V': 'Vega', 'W': 'Warp', 'X': 'Xenon', 'Y': 'Yotta', 'Z': 'Zenith'
+            };
+
+            const suffixes = [
+                "Voyager", "Seeker", "Dust", "Pulse", "Wanderer", 
+                "Shadow", "Light", "Commander", "Knight", "Dancer", "Rider"
+            ];
+
+            const hurufDepan = name[0].toUpperCase();
+            const kataDepan = prefixes[hurufDepan] || "Star";
+            
+            const kataBelakang = suffixes[name.length % suffixes.length];
+
+            resultEl.innerText = kataDepan + " " + kataBelakang;
+            descEl.innerText = "Identitas galaksimu telah dikonfirmasi!";
+            }
+    </script>
+</body>
+</html>

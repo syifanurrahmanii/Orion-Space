@@ -1,0 +1,122 @@
+<!DOCTYPE html><html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Orion Space</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: radial-gradient(circle at top, rgba(20,20,70,0.95), rgba(0,0,20,1)), 
+                        url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=1600&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #dcdcff;
+            padding: 40px;
+            position: relative;
+            overflow-x: hidden;
+        }.menu-box {
+        max-width: 900px;
+        margin: auto;
+        background: rgba(20, 20, 60, 0.75);
+        padding: 30px;
+        border-radius: 20px;
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(125,249,255,0.25);
+        box-shadow: 0 0 25px rgba(0,234,255,0.18);
+    }
+
+    .menu-box p {
+        font-size: 18px;
+        line-height: 1.8;
+        color: #e6e6ff;
+        text-align: center;
+    }
+
+    .menu-box h3 {
+        text-align: center;
+        color: #7df9ff;
+        font-size: 30px;
+        margin-top: 30px;
+        text-shadow: 0 0 10px #00eaff;
+    }
+
+    ol {
+        margin-top: 25px;
+        padding-left: 20px;
+    }
+
+    ol li {
+        margin: 18px 0;
+        font-size: 18px;
+        line-height: 1.7;
+        padding: 15px;
+        color: #ffffff;
+        background: linear-gradient(90deg, rgba(125,249,255,0.12), rgba(162,155,254,0.10));
+        border-left: 4px solid #7df9ff;
+        border-radius: 12px;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+
+    ol li:hover {
+        transform: translateX(8px);
+        background: rgba(125,249,255,0.18);
+        box-shadow: 0 0 15px rgba(125,249,255,0.25);
+    }
+
+    .highlight {
+        color: #a29bfe;
+        font-weight: bold;
+    }
+
+    body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('https://i.ibb.co/3s9Qy6k/stars.png');
+        opacity: 0.35;
+        z-index: -1;
+        animation: twinkle 8s infinite alternate;
+    }
+
+    @keyframes twinkle {
+        from { opacity: 0.2; }
+        to { opacity: 0.45; }
+    }
+    footer {
+            position: relative; z-index: 1;
+            text-align: center; padding: 28px;
+            font-size: 11px; letter-spacing: 2px;
+            color: rgba(255,255,255,0.2);
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+</style>
+
+</head>
+<body><div class="menu-box">
+    <p>
+        Bosan dengan luar angkasa yang itu-itu saja? Di <span class="highlight">Orion Space</span>, kami membedah alam semesta dengan cara yang lebih seru! 
+        Kami bukan sekadar ensiklopedia planet biasa—kami adalah taman bermain kosmikmu.
+    </p>
+
+    <h3>🚀 Kenapa Harus Orion Space?</h3>
+
+    <ol>
+        <li>Gak cuma angka, kami kasih fakta yang bikin kamu bilang “HAH, SERIUSAN?”</li>
+        <li>Tes skill-mu lewat kuis seru yang bikin kamu merasa seperti ikut ujian masuk NASA versi fun!</li>
+        <li>Bebaskan imajinasimu dengan Planet Name Generator untuk menciptakan nama dunia baru buatanmu sendiri.</li>
+    </ol>
+</div>
+<div>
+<footer>
+        <p>© 2026 ORION SPACE — EXPLORE THE UNIVERSE</p>
+    </footer>
+</div>
+</body>
+</html>

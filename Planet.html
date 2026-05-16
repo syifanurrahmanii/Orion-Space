@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Planet - Orion Spice</title>
+    <style>
+        body {
+            background: #0b0d17;
+            background: radial-gradient(ellipse at bottom, #1B2735 0%, #090A0F 100%);
+            font-family: 'Segoe UI', sans-serif;
+            color: white;
+            margin: 0;
+            padding: 40px;
+            overflow-x: hidden;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        .stars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: transparent;
+        }
+
+        .stars-container::after {
+            content: "";
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 
+                20vw 10vh white, 80vw 20vh white, 40vw 50vh #00d4ff, 
+                70vw 80vh white, 10vw 90vh white, 90vw 40vh #7000ff,
+                30vw 30vh white, 60vw 10vh white, 50vw 70vh white;
+            animation: animateStars 50s linear infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes animateStars {
+            from { transform: translateY(0); }
+            to { transform: translateY(-1000px); }
+        }
+
+        .space-object {
+            position: fixed;
+            z-index: 0;
+            opacity: 0.8;
+            pointer-events: none;
+        }
+
+        .astro-1 {
+            width: 60px;
+            bottom: -150px;
+            left: 10%;
+            animation: driftAstro1 25s linear infinite;
+            filter: drop-shadow(0 0 10px rgba(0, 212, 255, 0.7));
+        }
+
+        @keyframes driftAstro1 {
+            0% { transform: translateY(0) rotate(0deg); left: 10%; }
+            50% { left: 15%; transform: translateY(-60vh) rotate(180deg); }
+            100% { transform: translateY(-130vh) rotate(360deg); left: 10%; }
+        }
+
+        .astro-2 {
+            width: 40px;
+            bottom: -100px;
+            left: 80%;
+            animation: driftAstro2 18s linear infinite;
+            filter: drop-shadow(0 0 8px rgba(112, 0, 255, 0.7));
+        }
+
+        @keyframes driftAstro2 {
+            0% { transform: translateY(0) rotate(0deg); left: 80%; }
+            50% { left: 70%; transform: translateY(-50vh) rotate(-90deg); }
+            100% { transform: translateY(-120vh) rotate(-360deg); left: 80%; }
+        }
+
+        .rocket {
+            width: 70px;
+            bottom: -200px;
+            left: 45%;
+            
+            animation: launchRocket 12s linear infinite, vibrate 0.2s linear infinite;
+            filter: drop-shadow(0 0 15px rgba(255, 69, 0, 0.8));
+        }
+
+        @keyframes launchRocket {
+            0% { transform: translateY(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-140vh); opacity: 0; }
+        }
+
+        @keyframes vibrate {
+            0% { margin-left: 0px; }
+            25% { margin-left: 1px; }
+            50% { margin-left: 0px; }
+            75% { margin-left: -1px; }
+            100% { margin-left: 0px; }
+        }
+
+        h2 {
+            text-align: center;
+            color: #00d4ff;
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 0 0 15px rgba(0, 212, 255, 0.6);
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .planet-card {
+            background: rgba(255, 255, 255, 0.07);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 15px;
+            overflow: hidden;
+            text-align: center;
+            padding-bottom: 20px;
+            transition: 0.4s ease;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .planet-card:nth-child(even) { animation-delay: 2s; }
+        .planet-card:nth-child(3n) { animation-delay: 4s; }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .planet-card:hover {
+            transform: scale(1.05) !important;
+            box-shadow: 0 0 30px rgba(0, 212, 255, 0.4);
+            border-color: #00d4ff;
+            z-index: 10;
+        }
+
+        .planet-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: contain;
+            margin-top: 10px;
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.2));
+        }
+
+        .planet-card h3 {
+            margin: 15px 0 10px 0;
+            font-size: 1.4em;
+            color: #fff;
+        }
+
+        .btn-info {
+            display: inline-block;
+            text-decoration: none;
+            background: linear-gradient(45deg, #7000ff, #00d4ff);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-size: 0.9em;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-info:hover {
+            box-shadow: 0 0 15px #00d4ff;
+            letter-spacing: 1px;
+        }
+        footer {
+            position: relative; z-index: 1;
+            text-align: center; padding: 28px;
+            font-size: 11px; letter-spacing: 2px;
+            color: rgba(255,255,255,0.2);
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="stars-container"></div>
+
+    <img src="https://cdn-icons-png.flaticon.com/512/2026/2026462.png" class="space-object astro-1" alt="Astronaut 1">
+    <img src="https://cdn-icons-png.flaticon.com/512/1047/1047683.png" class="space-object astro-2" alt="Astronaut 2">
+    
+    <img src="https://cdn-icons-png.flaticon.com/512/1356/1356479.png" class="space-object rocket" alt="Rocket">
+
+    <h2>Mysteries of The Planets</h2>
+
+    <div class="grid-container">
+        <div class="planet-card">
+            <img src="https://solarsystem.nasa.gov/system/feature_items/images/18_mercury_new.png" alt="Merkurius">
+            <h3>Merkurius</h3>
+            <a href="merkurius.html" class="btn-info">Klik Informasi</a>
+        </div>
+        
+        <div class="planet-card">
+            <img src="https://solarsystem.nasa.gov/system/feature_items/images/27_venus_jg.png" alt="Venus">
+            <h3>Venus</h3>
+            <a href="venus.html" class="btn-info">Klik Informasi</a>
+        </div>
+     
+         <div class="planet-card">
+            <img src="https://solarsystem.nasa.gov/system/feature_items/images/17_earth.png" alt="Bumi">
+            <h3>Bumi</h3>
+            <a href="bumi.html" class="btn-info">Klik Informasi</a>
+        </div>
+
+        <div class="planet-card">
+            <img src="https://solarsystem.nasa.gov/system/feature_items/images/19_mars.png" alt="Mars">
+            <h3>Mars</h3>
+            <a href="mars.html" class="btn-info">Klik Informasi</a>
+        </div>
+
+        <div class="planet-card">
+            <img src="https://solarsystem.nasa.gov/system/feature_items/images/16_jupiter_new.png" alt="Jupiter">
+            <h3>Jupiter</h3>
+            <a href="jupiter.html" class="btn-info">Klik Informasi</a>
+        </div>
+
+        <div class="planet-card">
+            <img src="https://solarsystem.nasa.gov/system/feature_items/images/28_saturn.png" alt="Saturnus">
+            <h3>Saturnus</h3>
+            <a href="saturnus.html" class="btn-info">Klik Informasi</a>
+        </div>
+
+        <div class="planet-card">
+            <img src="https://solarsystem.nasa.gov/system/feature_items/images/29_uranus.png" alt="Uranus">
+            <h3>Uranus</h3>
+            <a href="uranus.html" class="btn-info">Klik Informasi</a>
+        </div>
+
+        <div class="planet-card">
+            <img src="https://solarsystem.nasa.gov/system/feature_items/images/30_neptune.png" alt="Neptunus">
+            <h3>Neptunus</h3>
+            <a href="neptunus.html" class="btn-info">Klik Informasi</a>
+        </div>
+    </div>
+     <div>
+        <footer>
+        <p>© 2026 ORION SPACE — EXPLORE THE UNIVERSE</p>
+    </footer>
+</div>
+</body>
+</html>

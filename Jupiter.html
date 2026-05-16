@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jupiter – Si Planet Raksasa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+    <style>
+        :root {
+  --jupiter-tan: #c97a4a;
+  --jupiter-cream: #e8c89a;
+  --jupiter-glow: #e09060;
+  --space-deep: #090502;
+  --space-mid: #170d06;
+  --accent-red: #c0392b;
+  --accent-sand: #e8c898;
+  --text-bright: #f8f0e8;
+  --text-muted: #a88860;
+  --card-bg: rgba(201,122,74,0.07);
+  --card-border: rgba(201,122,74,0.22);
+}
+
+        { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Exo 2', sans-serif;
+            background-color: var(--space-deep);
+            color: var(--text-bright);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        #starfield { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+        .aurora { position: fixed; border-radius: 50%; filter: blur(130px); opacity: 0.12; pointer-events: none; z-index: 0; }
+        .aurora-1 { width: 750px; height: 750px; background: #c87800; top: -250px; right: -200px; animation: drift 20s ease-in-out infinite alternate; }
+        .aurora-2 { width: 550px; height: 550px; background: #8b4a00; bottom: -200px; left: -180px; animation: drift 25s ease-in-out infinite alternate-reverse; }
+        .aurora-3 { width: 400px; height: 400px; background: var(--venus-amber); top: 55%; left: 50%; transform: translate(-50%,-50%); animation: pulse-glow 12s ease-in-out infinite; }
+
+        @keyframes drift { 0%{transform:translate(0,0) scale(1)} 100%{transform:translate(40px,40px) scale(1.15)} }
+        @keyframes pulse-glow { 0%,100%{opacity:, .06;transform:translate(-50%,-50%) scale(1)} 50%{opacity:.14;transform:translate(-50%,-50%) scale(1.2)} }
+
+        nav {
+            position: sticky; top: 0; z-index: 200;
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 18px 60px;
+            background: rgba(8,5,0,0.88);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(220,160,20,0.22);
+        }
+        .nav-logo {
+            font-family: 'Orbitron', monospace; font-size: 1.1rem; font-weight: 900;
+            color: var(--jupiter-amber); letter-spacing: 3px; text-transform: uppercase;
+            text-shadow: 0 0 15px rgba(240,184,48,0.6);
+        }
+        .nav-links { display: flex; gap: 35px; list-style: none; }
+        .nav-links a {
+            color: var(--text-muted); text-decoration: none; font-size: 0.85rem;
+            letter-spacing: 2px; text-transform: uppercase; font-weight: 600;
+            transition: color .3s, text-shadow .3s; position: relative;
+        }
+        .nav-links a::after {
+            content:''; position:absolute; bottom:-4px; left:0;
+            width:0; height:1px; background: var(--jupiter-amber); transition: width .3s;
+        }
+        .nav-links a:hover { color: var(--jupiter-amber); text-shadow: 0 0 10px var(--jupiter-glow); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .hero {
+            position: relative; z-index: 1;
+            min-height: 100vh;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            text-align: center; padding: 60px 20px; overflow: hidden;
+        }
+        .hero-orbit {
+            position: absolute; width: 720px; height: 720px; border-radius: 50%;
+            border: 1px dashed rgba(220,160,20,0.13);
+            animation: orbit-spin 70s linear infinite;
+        }
+        .hero-orbit-2 {
+            width: 520px; height: 520px;
+            border-color: rgba(200,120,0,0.10);
+            animation: orbit-spin 45s linear infinite reverse;
+        }
+        @keyframes orbit-spin { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+
+        .cloud-ring {
+            position: absolute; border-radius: 50%; pointer-events: none;
+            border: 1px solid rgba(240,184,48,0.08);
+        }
+        .cloud-ring-1 { width: 340px; height: 340px; animation: orbit-spin 30s linear infinite; }
+        .cloud-ring-2 { width: 320px; height: 320px; animation: orbit-spin 22s linear infinite reverse; border-color: rgba(255,200,60,0.06); }
+
+        .jupiter-wrapper { position: relative; width: 280px; height: 280px; margin-bottom: 50px; }
+        .jupiter-halo {
+            position: absolute; inset: -30px; border-radius: 50%;
+            background: radial-gradient(circle, rgba(230,160,30,0.30) 0%, transparent 70%);
+            animation: halo-pulse 5s ease-in-out infinite;
+        }
+        @keyframes halo-pulse { 0%,100%{opacity:.7;transform:scale(1)} 50%{opacity:1;transform:scale(1.09)} }
+
+        .jupiter-clouds {
+            position: absolute; inset: -8px; border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, rgba(255,220,80,0.12) 0%, transparent 60%);
+            animation: cloud-drift 8s ease-in-out infinite alternate;
+        }
+        @keyframes cloud-drift { 0%{transform:rotate(0deg)} 100%{transform:rotate(10deg)} }
+
+        .jupiter-img {
+            width:100%; height:100%; border-radius:50%; object-fit:cover;
+            box-shadow:
+                0 0 60px rgba(220,160,20,0.55),
+                0 0 130px rgba(200,120,0,0.22),
+                inset 0 0 40px rgba(0,0,0,0.35);
+            animation: float 6s ease-in-out infinite;
+            display: block;
+        }
+        @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-18px)} }
+
+        .hero-eyebrow {
+            font-family:'Orbitron',monospace; font-size:.75rem; letter-spacing:6px;
+            color: var(--jupiter-amber); text-transform:uppercase; margin-bottom:16px;
+            opacity:0; animation:fade-up 1s .3s forwards;
+        }
+        h1 {
+            font-family:'Orbitron',monospace;
+            font-size:clamp(2.8rem,7vw,6rem); font-weight:900; line-height:1.05; letter-spacing:-1px;
+            background:linear-gradient(135deg, #fdeaa0 0%, #f0b830 40%, #c07010 85%);
+            -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;
+            filter:drop-shadow(0 0 30px rgba(220,160,20,0.55));
+            opacity:0; animation:fade-up 1s .5s forwards;
+        }
+        .hero-sub {
+            font-size:1.15rem; color:var(--text-muted); font-style:italic;
+            font-weight:300; letter-spacing:1px; margin-top:16px;
+            opacity:0; animation:fade-up 1s .7s forwards;
+        }
+        .scroll-hint {
+            position:absolute; bottom:40px;
+            display:flex; flex-direction:column; align-items:center; gap:8px;
+            opacity:0; animation:fade-up 1s 1.2s forwards;
+        }
+        .scroll-hint span { font-size:.7rem; letter-spacing:3px; color:var(--text-muted); text-transform:uppercase; }
+        .scroll-arrow { width:20px; height:30px; border:1px solid rgba(220,160,20,0.4); border-radius:10px; display:flex; justify-content:center; padding-top:6px; }
+        .scroll-arrow::after { content:''; width:4px; height:4px; background:var(--jupiter-amber); border-radius:50%; animation:scroll-bounce 1.5s ease-in-out infinite; }
+        @keyframes scroll-bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(8px)} }
+        @keyframes fade-up { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+        main { position:relative; z-index:1; max-width:1100px; margin:0 auto; padding:0 30px 80px; }
+
+        .stats-strip {
+            display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+            gap:2px; margin:0 auto 70px;
+            border:1px solid var(--card-border); border-radius:20px;
+            overflow:hidden; background:var(--card-border);
+        }
+        .stat-item {
+            background:var(--card-bg); padding:28px 20px; text-align:center;
+            backdrop-filter:blur(10px); transition:background .3s; position:relative;
+        }
+        .stat-item:hover { background:rgba(200,140,0,0.15); }
+        .stat-item::before {
+            content:''; position:absolute; top:0; left:50%; transform:translateX(-50%);
+            width:40px; height:2px;
+            background:linear-gradient(90deg,transparent,var(--jupiter-amber),transparent);
+            opacity:0; transition:opacity .3s;
+        }
+        .stat-item:hover::before { opacity:1; }
+        .stat-icon { font-size:1.6rem; margin-bottom:8px; display:block; }
+        .stat-label { font-size:.7rem; letter-spacing:2px; text-transform:uppercase; color:var(--text-muted); margin-bottom:6px; }
+        .stat-value { font-family:'Orbitron',monospace; font-size:1rem; font-weight:700; color:var(--jupiter-amber); }
+
+        .section-card {
+            background:var(--card-bg); border:1px solid var(--card-border);
+            border-radius:24px; padding:50px 55px; margin-bottom:30px;
+            backdrop-filter:blur(15px); position:relative; overflow:hidden;
+            transition:transform .3s, box-shadow .3s;
+        }
+        .section-card:hover { transform:translateY(-4px); box-shadow:0 20px 60px rgba(200,140,0,0.12); }
+        .section-card::before {
+            content:''; position:absolute; top:0; left:0; right:0; height:2px;
+            background:linear-gradient(90deg,transparent,var(--jupiter-gold),var(--jupiter-amber),transparent);
+        }
+        .card-number {
+            position:absolute; top:40px; right:50px;
+            font-family:'Orbitron',monospace; font-size:4rem; font-weight:900;
+            color:rgba(200,140,0,0.08); line-height:1; user-select:none;
+        }
+        .section-tag {
+            display:inline-flex; align-items:center; gap:8px;
+            background:rgba(200,140,0,0.15); border:1px solid rgba(220,160,20,0.3);
+            border-radius:20px; padding:5px 14px; font-size:.7rem;
+            letter-spacing:2px; text-transform:uppercase; color:var(--jupiter-amber); margin-bottom:20px;
+        }
+        .section-card h2 {
+            font-family:'Orbitron',monospace; font-size:clamp(1.4rem,3vw,2rem);
+            font-weight:700; color:var(--text-bright); margin-bottom:20px; line-height:1.2;
+        }
+        .section-card p { color:#c8a878; font-size:1.05rem; line-height:1.85; font-weight:300; }
+        .section-card p strong { color:var(--jupiter-amber); font-weight:600; }
+
+        .facts-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; margin-top:10px; }
+        .fact-card {
+            background:rgba(0,0,0,0.25); border:1px solid rgba(200,140,0,0.15);
+            border-radius:16px; padding:28px 24px;
+            transition:border-color .3s, background .3s, transform .3s;
+            position:relative; overflow:hidden;
+        }
+        .fact-card::after {
+            content:''; position:absolute; bottom:0; left:0; right:0; height:2px;
+            background:linear-gradient(90deg,var(--jupiter-gold),var(--jupiter-amber));
+            transform:scaleX(0); transform-origin:left; transition:transform .3s;
+        }
+        .fact-card:hover { border-color:rgba(220,160,20,0.4); background:rgba(200,130,0,0.10); transform:translateY(-3px); }
+        .fact-card:hover::after { transform:scaleX(1); }
+        .fact-icon { font-size:1.8rem; margin-bottom:14px; display:block; }
+        .fact-card h3 { font-family:'Orbitron',monospace; font-size:.85rem; color:var(--jupiter-amber); margin-bottom:10px; letter-spacing:1px; }
+        .fact-card p { font-size:.92rem; color:#b89a6a; line-height:1.6; font-weight:300; }
+
+        .two-col { display:grid; grid-template-columns:1fr 1fr; gap:30px; margin-bottom:30px; }
+
+        .timeline { margin-top:10px; }
+        .timeline-item { display:flex; gap:20px; margin-bottom:28px; position:relative; }
+        .timeline-item::before {
+            content:''; position:absolute; left:20px; top:44px; bottom:-28px;
+            width:1px; background:linear-gradient(to bottom,var(--jupiter-gold),transparent);
+        }
+        .timeline-item:last-child::before { display:none; }
+        .timeline-dot {
+            flex-shrink:0; width:40px; height:40px; border-radius:50%;
+            background:rgba(200,140,0,0.2); border:1px solid var(--jupiter-gold);
+            display:flex; align-items:center; justify-content:center; font-size:1rem;
+        }
+        .timeline-content h4 { font-family:'Orbitron',monospace; font-size:.9rem; color:var(--text-bright); margin-bottom:6px; }
+        .timeline-content p { font-size:.88rem; color:var(--text-muted); line-height:1.6; }
+        .timeline-year { font-size:.75rem; color:var(--jupiter-amber); letter-spacing:2px; margin-bottom:4px; }
+
+        .atmo-list { margin-top:10px; }
+        .atmo-item { margin-bottom:18px; }
+        .atmo-label { display:flex; justify-content:space-between; font-size:.85rem; margin-bottom:6px; color:#c8a878; }
+        .atmo-label span:last-child { font-family:'Orbitron',monospace; color:var(--jupiter-amber); font-size:.8rem; }
+        .atmo-bar { height:8px; background:rgba(255,255,255,0.06); border-radius:4px; overflow:hidden; }
+        .atmo-fill { height:100%; border-radius:4px; animation:bar-grow 1.5s ease forwards; }
+        @keyframes bar-grow { from{width:0 !important} }
+
+        .highlight-box {
+            background:rgba(200,140,0,0.06);
+            border:1px solid rgba(220,160,20,0.22);
+            border-left:4px solid var(--jupiter-amber);
+            border-radius:12px; padding:20px 24px; margin-top:20px;
+            font-size:.97rem; color:#c8a878; line-height:1.7;
+        }
+        .highlight-box strong { color:var(--jupiter-amber); }
+
+        .quote-banner {
+            position:relative; z-index:1; text-align:center;
+            padding:80px 40px; margin:20px 0 30px;
+        }
+        .quote-banner blockquote {
+            font-family:'Exo 2',sans-serif; font-size:clamp(1.4rem,3vw,2rem);
+            font-style:italic; font-weight:300; color:var(--text-bright);
+            max-width:700px; margin:0 auto; line-height:1.6;
+        }
+        .quote-banner blockquote::before {
+            content:'\201C'; font-size:5rem; color:var(--jupiter-amber); opacity:.4;
+            line-height:0; vertical-align:-2rem; margin-right:8px; font-family:Georgia,serif;
+        }
+        .quote-attr { font-size:.8rem; letter-spacing:3px; text-transform:uppercase; color:var(--text-muted); margin-top:24px; }
+
+        footer {
+            position:relative; z-index:1; text-align:center;
+            padding:50px 20px; border-top:1px solid rgba(200,140,0,0.15);
+            background:rgba(0,0,0,0.3);
+        }
+        .footer-logo { font-family:'Orbitron',monospace; font-size:1.5rem; font-weight:900; color:var(--jupiter-amber); letter-spacing:4px; margin-bottom:12px; }
+        .footer-sub { font-size:.8rem; letter-spacing:2px; text-transform:uppercase; color:var(--text-muted); }
+        .footer-line { width:60px; height:1px; background:var(--jupiter-amber); margin:20px auto; opacity:.4; }
+
+        @media(max-width:768px){
+            nav{padding:16px 24px;}
+            .nav-links{gap:18px;}
+            .nav-links a{font-size:.75rem;letter-spacing:1px;}
+            .two-col{grid-template-columns:1fr;}
+            .section-card{padding:36px 28px;}
+            .card-number{font-size:2.5rem;top:28px;right:28px;}
+            .stats-strip{grid-template-columns:repeat(2,1fr);}
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="starfield"></canvas>
+<div class="aurora aurora-1"></div>
+<div class="aurora aurora-2"></div>
+<div class="aurora aurora-3"></div>
+
+<nav>
+    <div class="nav-logo">⬡ Orion Space</div>
+    <ul class="nav-links">
+        <nav>
+        <div class="nav-links">
+            <a href="Beranda.html" class=>Beranda</a>
+            <a href="Planet.html" class=>Planet</a>
+			<a href="Bimasakti.html" class=>Bimasakti</a>
+            <a href="Cosmic Challange.html" class=>Cosmic Challenge</a>
+            <a href="Name.html" class=>Planet Name Generator</a>
+            <a href="Tentang.html" class=>Tentang</a>
+        </div>
+    </nav>
+    </ul>
+</nav>
+
+<section class="hero">
+    <div class="hero-orbit"></div>
+    <div class="hero-orbit hero-orbit-2"></div>
+
+    <div class="jupiter-wrapper">
+        <div class="jupiter-halo"></div>
+        <div class="cloud-ring cloud-ring-1"></div>
+        <div class="cloud-ring cloud-ring-2"></div>
+        <div class="jupiter-clouds"></div>
+        <img
+            class="jupiter-img"
+            src="https://solarsystem.nasa.gov/system/feature_items/images/16_jupiter_new.png" alt="Planet Jupiter">
+            
+    </div>
+
+    <p class="hero-eyebrow">✦ Planet Kelima dari Matahari ✦</p>
+    <h1>JUPITER</h1>
+    <p class="hero-sub">Si Planet Raksasa </p>
+
+    <div class="scroll-hint">
+       
+    </div>
+</section>
+
+<main>
+
+    <div class="stats-strip">
+        <div class="stat-item"><span class="stat-icon">🌡️</span><div class="stat-label">Suhu Atas Awan</div><div class="stat-value">+145°C</div></div>
+        <div class="stat-item"><span class="stat-icon">📏</span><div class="stat-label">Diameter</div><div class="stat-value">139.820 km</div></div>
+        <div class="stat-item"><span class="stat-icon">☀️</span><div class="stat-label">Jarak ke Matahari</div><div class="stat-value">±778,5jt km</div></div>
+        <div class="stat-item"><span class="stat-icon">🔢</span><div class="stat-label">Urutan Planet</div><div class="stat-value">Ke 5 dari matahari </div></div>
+        <div class="stat-item"><span class="stat-icon">🔄</span><div class="stat-label">Periode Revolusi</div><div class="stat-value">12 tahun bumi</div></div>
+        <div class="stat-item"><span class="stat-icon">🌀</span><div class="stat-label">Periode Rotasi</div><div class="stat-value">99 jam</div></div>
+        <div class="stat-item"><span class="stat-icon">🌑</span><div class="stat-label">jumlah satelit</div><div class="stat-value">puluhan bulan</div></div>
+    </div>
+
+    <div class="section-card">
+        <div class="card-number">01</div>
+        <span class="section-tag">🪐 Profil Planet</span>
+        <h2>⭐ Mengenal Jupiter Lebih Dekat ⭐</h2>
+        <p>
+            Jupiter adalah planet terbesar di tata surya dan memiliki ukuran luar biasa besar, sekitar 11 kali diameter Bumi. Planet raksasa ini begitu besar sehingga lebih dari 1.300 Bumi dapat muat di dalamnya. Sebagai raksasa gas, Jupiter tidak memiliki permukaan padat seperti Bumi, melainkan tersusun terutama dari hidrogen dan helium, mirip seperti Matahari.
+
+Jupiter dikenal sebagai penguasa tata surya karena massanya yang sangat besar dan pengaruh gravitasinya yang kuat terhadap benda-benda langit di sekitarnya.
+        </p>
+        <p style="margin-top:16px">
+
+    <div class="two-col">
+        <div class="section-card">
+            <div class="card-number">02</div>
+            <span class="section-tag">🏔️ Geologi</span>
+            <h2>⭐ Atmosfer Penuh Badai ⭐</h2>
+            <p>
+Atmosfer Jupiter dipenuhi awan tebal berwarna-warni yang tersusun dalam pita-pita besar. Planet ini terkenal dengan badai raksasa bernama Great Red Spot, yaitu badai terbesar di tata surya yang telah berlangsung selama ratusan tahun.
+
+Badai ini begitu besar hingga dapat menelan beberapa planet seukuran Bumi sekaligus. Angin di Jupiter dapat mencapai kecepatan ekstrem yang jauh melampaui badai terkuat di Bumi.</p>
+            <div class="highlight-box">
+                <strong>🌙 dunia dengan banyak bulan</strong><br>
+Jupiter memiliki sistem satelit yang sangat luas, dengan banyak bulan yang mengorbitnya. Beberapa yang paling terkenal adalah:
+• Ganymede – bulan terbesar di tata surya
+• Europa – diduga memiliki lautan bawah es
+• Io – bulan dengan aktivitas vulkanik tertinggi
+• Callisto – permukaan penuh kawah kuno
+
+Ganymede bahkan lebih besar daripada planet Merkurius.
+            </div>
+        </div>
+<div class="section-card">
+            <div class="card-number">03</div>
+            <span class="section-tag">🌬️ Eksosfer</span>
+            <h2>Medan Magnet Super Kuat</h2>
+            <div class="atmo-list">
+                <div class="atmo-item">
+                    <div class="atmo-label"><span>Oksigen (O₂)</span><span>42%</span></div>
+                    <div class="atmo-bar"><div class="atmo-fill" style="width:42%;background:linear-gradient(90deg,#999,#fff)"></div></div>
+                </div>
+                <div class="atmo-item">
+                    <div class="atmo-label"><span>Natrium (Na)</span><span>29%</span></div>
+                    <div class="atmo-bar"><div class="atmo-fill" style="width:29%;background:linear-gradient(90deg,#666,#aaa)"></div></div>
+                </div>
+                <div class="atmo-item">
+                    <div class="atmo-label"><span>Hidrogen & Helium</span><span>22%</span></div>
+                    <div class="atmo-bar"><div class="atmo-fill" style="width:22%;background:linear-gradient(90deg,#444,#888)"></div></div>
+                </div>
+            </div>
+            <p style="margin-top:16px;font-size:.9rem">Jupiter memiliki medan magnet terbesar dan terkuat di antara semua planet. Medan magnet ini menciptakan sabuk radiasi yang sangat kuat dan aurora spektakuler di kutubnya.</p>
+        </div>
+    </div>
+
+    <div class="section-card">
+        <div class="card-number">04</div>
+        <span class="section-tag">⚡ Fakta Unik</span>
+        <h2>Keanehan Si Planet Raksasa</h2>
+        <div class="facts-grid">
+            <div class="fact-card">
+                <h3> Cincin Jupiter </h3>
+                <p style="font-size:.9rem">Meskipun tidak sejelas Saturnus, Jupiter juga memiliki sistem cincin tipis yang tersusun dari debu partikel kecil.</p>
+            </div>
+            <div class="fact-card">
+                <h3>Fakta Menarik</h3>
+                <p style="font-size:.9rem">• Planet terbesar di tata surya
+• Tersusun dari gas hidrogen dan helium
+• Memiliki Great Red Spot
+• Rotasi tercepat di antara planet besar
+• Memiliki medan magnet sangat kuat
+• Memiliki banyak satelit alami
+• Ganymede adalah bulan terbesar di tata surya</p>
+            </div>
+            <div class="fact-card">
+                <h3>Apakah Bisa Dihuni?</h3>
+                <p style="font-size:.9rem">Jupiter tidak dapat dihuni manusia karena tidak memiliki permukaan padat, tekanan ekstrem, badai dahsyat, dan radiasi tinggi. Namun, beberapa bulannya seperti Europa menjadi target penelitian karena kemungkinan adanya kehidupan mikroba.
+
+Jupiter adalah raksasa gas megah yang mendominasi tata surya dengan ukuran, badai, dan sistem bulannya yang luar biasa. Planet ini bukan hanya yang terbesar, tetapi juga salah satu objek paling menakjubkan dan penting dalam memahami pembentukan tata surya.</p>
+            </div>
+        </div>
+    </div>
+<footer>
+    <div class="footer-logo">ORION SPACE</div>
+    <p style="color:var(--text-muted); font-size:0.8rem; margin-top:10px">© 2026 Orion Space · Menjelajahi Keajaiban Planet Raksasa</p>
+</footer>
+
+<script>
+    const canvas = document.getElementById('starfield');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+
+    function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+    function createStars(n) {
+        stars = [];
+        for (let i = 0; i < n; i++) {
+            stars.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 1.2,
+                a: Math.random(),
+                speed: Math.random() * 0.005,
+                phase: Math.random() * Math.PI * 2
+            });
+        }
+    }
+    function draw(t) {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        stars.forEach(s => {
+            const alpha = s.a * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(255,255,255,${alpha})`;
+            ctx.fill();
+        });
+    }
+    let t = 0;
+    function animate() { t += 0.5; draw(t); requestAnimationFrame(animate); }
+    resize(); createStars(250); animate();
+    window.addEventListener('resize', () => { resize(); createStars(250); });
+</script>
+</body>
+</html>

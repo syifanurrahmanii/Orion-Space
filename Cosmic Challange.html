@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cosmic Challenge - Orion Space</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Segoe UI', sans-serif;
+    color:white;
+    background:
+        radial-gradient(circle at top, rgba(30,50,120,0.35), transparent 50%),
+        radial-gradient(circle at bottom, rgba(0,255,255,0.15), transparent 40%),
+        linear-gradient(to bottom, #050816, #000010);
+    min-height:100vh;
+    overflow-x:hidden;
+}
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:url('https://i.ibb.co/3s9Qy6k/stars.png') repeat;
+    opacity:0.35;
+    z-index:-2;
+    animation:starsMove 120s linear infinite;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:radial-gradient(circle, rgba(255,255,255,0.12) 1px, transparent 1px);
+    background-size:60px 60px;
+    opacity:0.08;
+    z-index:-1;
+}
+
+@keyframes starsMove{
+    from{transform:translateY(0);}
+    to{transform:translateY(-1000px);}
+}
+
+nav{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    backdrop-filter:blur(14px);
+    background:rgba(0, 5, 30, 0.75);
+    border-bottom:1px solid rgba(125,249,255,0.15);
+    padding:18px 0;
+    box-shadow:0 4px 25px rgba(0,255,255,0.08);
+}
+
+.nav-links{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:18px;
+}
+
+nav a{
+    color:#7df9ff;
+    text-decoration:none;
+    font-weight:600;
+    padding:10px 18px;
+    border-radius:30px;
+    transition:all 0.3s ease;
+    letter-spacing:0.5px;
+}
+
+nav a:hover{
+    background:rgba(0,255,255,0.15);
+    color:white;
+    box-shadow:0 0 15px rgba(0,255,255,0.25);
+}
+
+h1{
+    text-align:center;
+    margin:45px 20px 25px;
+    font-size:3rem;
+    color:#7df9ff;
+    text-shadow:
+        0 0 10px #00eaff,
+        0 0 20px rgba(0,234,255,0.5);
+    letter-spacing:2px;
+}
+
+.container{
+    width:min(92%, 950px);
+    margin:auto;
+    padding-bottom:50px;
+}
+
+.question{
+    background:rgba(255,255,255,0.07);
+    margin:28px 0;
+    padding:28px;
+    border-radius:22px;
+    border:1px solid rgba(125,249,255,0.12);
+    backdrop-filter:blur(12px);
+    box-shadow:
+        0 8px 30px rgba(0,0,0,0.35),
+        inset 0 0 20px rgba(255,255,255,0.02);
+    transition:all 0.35s ease;
+    animation:fadeUp 0.7s ease;
+}
+
+.question:hover{
+    transform:translateY(-5px);
+    border-color:rgba(0,255,255,0.3);
+    box-shadow:
+        0 12px 35px rgba(0,255,255,0.08),
+        0 8px 30px rgba(0,0,0,0.4);
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.question p{
+    font-size:1.2rem;
+    margin-bottom:18px;
+    color:#ffffff;
+    font-weight:600;
+    line-height:1.6;
+}
+
+button{
+    display:block;
+    margin:10px 0;
+    padding:14px 18px;
+    width:100%;
+    border:none;
+    border-radius:14px;
+    cursor:pointer;
+    background:linear-gradient(135deg, #11193d, #1e1e3f);
+    color:white;
+    font-size:1rem;
+    font-weight:500;
+    transition:all 0.3s ease;
+    border:1px solid rgba(255,255,255,0.05);
+}
+
+button:hover{
+    transform:scale(1.015);
+    background:linear-gradient(135deg, #00eaff, #7df9ff);
+    color:black;
+    box-shadow:0 0 18px rgba(0,255,255,0.3);
+}
+
+button:disabled{
+    cursor:not-allowed;
+    opacity:0.95;
+}
+
+#result{
+    text-align:center;
+    font-size:1.7rem;
+    margin:40px 0 20px;
+    color:#7df9ff;
+    font-weight:bold;
+    text-shadow:0 0 12px rgba(0,255,255,0.4);
+}
+
+footer{
+    position:relative;
+    z-index:1;
+    text-align:center;
+    padding:32px 20px;
+    font-size:12px;
+    letter-spacing:3px;
+    color:rgba(255,255,255,0.25);
+    border-top:1px solid rgba(255,255,255,0.06);
+    background:rgba(0,0,20,0.4);
+    backdrop-filter:blur(8px);
+    margin-top:30px;
+}
+
+@media (max-width:768px){
+    h1{
+        font-size:2.2rem;
+    }
+
+    .question{
+        padding:22px;
+    }
+
+    .question p{
+        font-size:1.05rem;
+    }
+
+    nav a{
+        padding:8px 14px;
+        font-size:0.9rem;
+    }
+}
+
+</style>
+
+<script>
+let score = 0;
+
+function check(answer, correct, btn){
+    let parent = btn.parentElement;
+
+    if(parent.classList.contains("answered")) return;
+
+    if(answer === correct){
+        btn.style.background = "linear-gradient(135deg, #00ff88, #00cc66)";
+        btn.style.color = "white";
+        score++;
+    } else {
+        btn.style.background = "linear-gradient(135deg, #ff3b3b, #cc0000)";
+        btn.style.color = "white";
+    }
+
+    parent.classList.add("answered");
+
+    let buttons = parent.querySelectorAll("button");
+    buttons.forEach(b => b.disabled = true);
+}
+
+function showResult(){
+    document.getElementById("result").innerHTML =
+    "🌟 Skor kamu: " + score + " dari 13 soal!";
+}
+
+function resetQuiz(){
+    score = 0;
+    document.getElementById("result").innerHTML = "";
+
+    let questions = document.querySelectorAll(".question");
+    questions.forEach(q => {
+        q.classList.remove("answered");
+
+        let buttons = q.querySelectorAll("button");
+        buttons.forEach(b => {
+            b.disabled = false;
+            b.style.background = "linear-gradient(135deg, #11193d, #1e1e3f)";
+            b.style.color = "white";
+        });
+    });
+}
+</script>
+
+</head>
+
+<body>
+
+<nav>
+    <div class="nav-links">
+        <a href="Beranda.html">Beranda</a>
+        <a href="Planet.html">Planet</a>
+        <a href="Bimasakti.html">Bimasakti</a>
+        <a href="Cosmic Challange.html">Cosmic Challenge</a>
+        <a href="Name.html">Planet Name Generator</a>
+        <a href="Tentang.html">Tentang</a>
+    </div>
+</nav>
+
+<h1>🌠 Cosmic Challenge</h1>
+
+<div class="container">
+
+<div class="container">
+<div class="question">
+<p>Mengapa Bumi dijuluki sebagai "Planet Biru"?</p>
+<button onclick="check('A','B',this)">A. Karena atmosfernya menghasilkan gas berwarna biru</button>
+<button onclick="check('B','B',this)">B. Karena sekitar 70% permukaannya tertutup oleh lautan air </button>
+<button onclick="check('C','B',this)">C. Karena memantulkan warna dari planet Neptunus</button>
+<button onclick="check('D','B',this)">D. Karena suhunya yang sangat dingin hingga membeku</button>
+</div>
+
+<div class="question">
+<p>Meskipun letaknya paling dekat dengan Matahari, planet ini tidak memiliki atmosfer untuk menahan panas sehingga suhunya bisa sangat ekstrem dingin di malam hari. Planet apakah ini?</p>
+<button onclick="check('A','A',this)">A. Merkurius</button>
+<button onclick="check('B','A',this)">B. Venus</button>
+<button onclick="check('C','A',this)">C. Mars</button>
+<button onclick="check('D','A',this)">D. Jupiter</button>
+</div>
+
+   <div class="question">
+<p>Jika ada sebuah kolam air raksasa di alam semesta yang cukup untuk menampung sebuah planet, planet mana yang diperkirakan akan mengapung di atasnya karena massa jenisnya yang sangat ringan?
+</p>
+<button onclick="check('A','B',this)">A. Jupiter</button>
+<button onclick="check('B','B',this)">B. Saturnus</button>
+<button onclick="check('C','B',this)">C. Neptunus</button>
+<button onclick="check('D','B',this)">D. Bumi</button>
+</div>
+
+   <div class="question">
+<p>Bumi kita hanya memiliki 1 satelit alami yaitu Bulan. Berapa banyak satelit alami yang mengorbit planet Mars?</p>
+<button onclick="check('A','C',this)">A. Tidak punya sama sekali</button>
+<button onclick="check('B','C',this)">B. 1</button>
+<button onclick="check('C','C',this)">C. 2</button>
+<button onclick="check('D','C',this)">D. Lebih dari 50</button>
+</div>
+
+ <div class="question">
+<p>Pada tahun 2006, benda langit ini "dipecat" dari statusnya sebagai planet utama di Tata Surya kita dan dikategorikan sebagai planet kerdil (dwarf planet). Siapakah dia?
+</p>
+<button onclick="check('A','B',this)">A. Ceres</button>
+<button onclick="check('B','B',this)">B. Pluto</button>
+<button onclick="check('C','B',this)">C. Eris</button>
+<button onclick="check('D','B',this)">D. Makemake</button>
+</div>
+
+<div class="question">
+<p>Mengapa Mars disebut sebagai "Planet Merah"?</p>
+<button onclick="check('A','B',this)">A. Karena permukaannya dipenuhi oleh lava panas</button>
+<button onclick="check('B','B',this)">B. Karena mengandung banyak besi oksida (karat) di tanahnya</button>
+<button onclick="check('C','B',this)">C. Karena atmosfernya terbuat dari gas berwarna merah</button>
+<button onclick="check('D','B',this)">D. Karena letaknya paling dekat dengan Matahari</button>
+</div>
+
+<div class="question">
+<p>Planet terbesar di tata surya kita yang punya badai raksasa bernama "Bintik Merah Besar" adalah...</p>
+<button onclick="check('A','C',this)">A. Saturnus</button>
+<button onclick="check('B','C',this)">B. Uranus</button>
+<button onclick="check('C','C',this)">C. Jupiter</button>
+<button onclick="check('D','C',this)">D. Neptunus</button>
+</div>
+
+<div class="question">
+<p>Planet mana yang dijuluki si "Tukang Rebahan" karena berputar menyamping dengan kemiringan ekstrem?</p>
+<button onclick="check('A','A',this)">A. Uranus</button>
+<button onclick="check('B','A',this)">B. Neptunus</button>
+<button onclick="check('C','A',this)">C. Venus</button>
+<button onclick="check('D','A',this)">D. Merkurius</button>
+</div>
+
+ <div class="question">
+<p>Meskipun bukan planet terdekat dari Matahari, planet ini adalah yang paling panas di Tata Surya karena efek rumah kaca yang parah. Siapakah dia?</p>
+<button onclick="check('A','D',this)">A. Merkurius</button>
+<button onclick="check('B','D',this)">B. Mars</button>
+<button onclick="check('C','D',this)">C. Saturnus</button>
+<button onclick="check('D','D',this)">D. Venus</button>
+</div>
+
+ <div class="question">
+<p>Neptunus adalah planet yang sangat istimewa karena cara penemuannya. Bagaimana cara para astronom menemukannya?
+</p>
+<button onclick="check('A','B',this)">A. Tidak sengaja terlihat saat mengamati bulan</button>
+<button onclick="check('B','B',this)">B. Ditemukan menggunakan perhitungan matematika sebelum teleskop diarahkan ke sana</button>
+<button onclick="check('C','B',this)">C. Ditemukan oleh astronot yang sedang menjelajah</button>
+<button onclick="check('D','B',this)">D. Terlihat karena memancarkan cahaya sendiri yang sangat terang</button>
+</div>
+ 
+  <div class="question">
+<p>Kita tinggal di Galaksi Bima Sakti. Di bagian lengan spiral mana tata surya kita berada?</p>
+<button onclick="check('A','C',this)">A. Lengan Perseus</button>
+<button onclick="check('B','C',this)">B. Lengan Sagittarius</button>
+<button onclick="check('C','C',this)">C. Lengan Orion</button>
+<button onclick="check('D','C',this)">D. Lengan Centaurus</button>
+</div>
+
+ 
+ <div class="question">
+<p>Di planet manakah satu harinya lebih lama daripada satu tahunnya?</p>
+<button onclick="check('A','B',this)">A. Bumi</button>
+<button onclick="check('B','B',this)">B. Venus</button>
+<button onclick="check('C','B',this)">C. Mars</button>
+<button onclick="check('D','B',this)">D. Jupiter</button>
+</div>
+<div class="question">
+<p>Planet mana yang dinobatkan sebagai "The Ultimate Red Flag" karena suhunya yang super panas sampai bisa melelehkan timah, padahal dia bukan yang paling dekat sama Matahari?</p>
+<button onclick="check('A','B',this)">A. Merkurius </button>
+<button onclick="check('B','B',this)">B. Mars</button>
+<button onclick="check('C','B',this)">C. Venus</button>
+<button onclick="check('D','B',this)">D. Saturnus</button>
+</div>
+
+ <div class="question">
+<p>Kalau tiba-tiba Matahari "pamit" alias menghilang, berapa lama waktu yang kita punya buat sadar kalau Bumi bakal gelap total?</p>
+<button onclick="check('A','B',this)">A. 1 detik</button>
+<button onclick="check('B','B',this)">B. 8 menit 20 detik</button>
+<button onclick="check('C','B',this)">C. 1 jam</button>
+<button onclick="check('D','B',this)">D. 24 jam kemudian</button>
+</div>
+ <div class="question">
+<p>Siapa planet yang dapet julukan "Abang Bodyguard" karena sering nangkepin asteroid nakal biar nggak nabrak Bumi? </p>
+<button onclick="check('A','A',this)">A. Jupiter</button>
+<button onclick="check('B','A',this)">B. Saturnus</button>
+<button onclick="check('C','A',this)">C. Neptunus</button>
+<button onclick="check('D','A',this)">D. Uranus</button>
+</div>
+
+ <div class="question">
+<p>Planet mana yang paling "Kaum Rebahan" karena cara berputarnya miring banget (98 derajat), beda dari planet lain yang tegak?
+</p>
+<button onclick="check('A','C',this)">A. Bumi</button>
+<button onclick="check('B','C',this)">B. Venus</button>
+<button onclick="check('C','C',this)">C. Uranus</button>
+<button onclick="check('D','C',this)">D. Mars</button>
+</div>
+ <div class="question">
+<p>Di planet mana kamu bisa nemuin "Hujan Sultan" alias hujan berlian, bukan cuma hujan air yang bikin jemuran basah? </p>
+<button onclick="check('A','B',this)">A. Jupiter & Saturnus</button>
+<button onclick="check('B','B',this)">B. Neptunus & Uranus</button>
+<button onclick="check('C','B',this)">C. Merkurius & Venus</button>
+<button onclick="check('D','B',this)">D. Mars & Bulan</button>
+</div>
+ <div class="question">
+<p>Kalau kamu pengen naik gunung yang tingginya 3 kali lipat dari Everest (Olympus Mons), kamu harus beli tiket ke planet mana?</p>
+<button onclick="check('A','A',this)">A. Mars</button>
+<button onclick="check('B','A',this)">B. Venus</button>
+<button onclick="check('C','A',this)">C. Jupiter</button>
+<button onclick="check('D','A',this)">D. Merkurius</button>
+</div>
+ 
+ <div class="question">
+<p>Apa sih sebenernya isi dari cincin Saturnus yang kelihatan berkilau dari jauh itu?</p>
+<button onclick="check('A','C',this)">A. Gas warna-warni yang membeku</button>
+<button onclick="check('B','C',this)">B. Berlian dan emas yang melayang</button>
+<button onclick="check('C','C',this)">C. Bongkahan es dan debu angkasa</button>
+<button onclick="check('D','C',this)">D. Kaca raksasa yang pecah</button>
+</div>
+ <div class="question">
+<p>Kenapa Matahari itu disebut "Bintang", bukan "Planet"?
+ </p>
+<button onclick="check('A','B',this)">A. Karena dia punya nama yang keren</button>
+<button onclick="check('B','B',this)">B. Karena dia bisa menghasilkan cahaya dan energi sendiri</button>
+<button onclick="check('C','B',this)">C. Karena dia nggak punya tetangga</button>
+<button onclick="check('D','B',this)">D. Karena dia cuma muncul siang hari</button>
+</div>
+
+<button onclick="showResult()">🎯 Lihat Skor</button>
+<button onclick="resetQuiz()">🔄 Ulangi Quiz</button>
+
+<div id="result"></div>
+
+
+<footer>
+    <p>© 2026 ORION SPACE — EXPLORE THE UNIVERSE</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,342 @@
+<!DOCTYPE html><html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bima Sakti – Orion Space</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --galaxy-blue: #4da6ff;
+            --galaxy-cyan: #7df9ff;
+            --galaxy-purple: #7b61ff;
+            --space-dark: #000814;
+            --space-mid: #061427;
+            --text-main: #eaf6ff;
+            --text-soft: #8fb3d9;
+            --card-bg: rgba(255,255,255,0.04);
+            --card-border: rgba(125,249,255,0.14);
+        }* { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        font-family: 'Exo 2', sans-serif;
+        background: radial-gradient(circle at top, #0b1d3a, var(--space-dark));
+        color: var(--text-main);
+        overflow-x: hidden;
+    }
+
+    canvas#starfield {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 50px;
+        background: rgba(0, 8, 20, 0.88);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(125,249,255,0.12);
+    }
+
+    .nav-logo {
+        font-family: 'Orbitron', sans-serif;
+        color: var(--galaxy-cyan);
+        font-weight: 900;
+        letter-spacing: 3px;
+    }
+
+    .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 28px;
+    }
+
+    .nav-links a {
+        color: var(--text-soft);
+        text-decoration: none;
+        text-transform: uppercase;
+        font-size: 0.8rem;
+        letter-spacing: 2px;
+    }
+
+    .hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 60px 20px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero-image {
+        position: relative;
+        width: min(1000px, 95%);
+        margin-bottom: 40px;
+    }
+
+    .hero-image::before {
+        content: '';
+        position: absolute;
+        inset: -20px;
+        background: radial-gradient(circle, rgba(125,249,255,0.12), transparent 70%);
+        filter: blur(25px);
+    }
+
+    .hero-image img {
+        width: 100%;
+        border-radius: 24px;
+        display: block;
+        border: 1px solid rgba(255,255,255,0.12);
+        box-shadow: 0 0 60px rgba(77,166,255,0.18);
+    }
+
+    .hero-tag {
+        color: var(--galaxy-cyan);
+        font-family: 'Orbitron', sans-serif;
+        letter-spacing: 5px;
+        font-size: 0.8rem;
+        margin-bottom: 16px;
+    }
+
+    h1 {
+        font-family: 'Orbitron', sans-serif;
+        font-size: clamp(3rem, 8vw, 6.5rem);
+        background: linear-gradient(135deg, #ffffff, var(--galaxy-cyan), var(--galaxy-blue));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 14px;
+    }
+
+    .hero-sub {
+        font-size: 1.2rem;
+        color: var(--text-soft);
+        max-width: 800px;
+        line-height: 1.8;
+    }
+
+    main {
+        max-width: 1200px;
+        margin: auto;
+        padding: 40px 25px 80px;
+        position: relative;
+        z-index: 1;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 18px;
+        margin-bottom: 45px;
+    }
+
+    .stat-card, .section-card, .fact-card {
+        background: var(--card-bg);
+        border: 1px solid var(--card-border);
+        border-radius: 20px;
+        backdrop-filter: blur(10px);
+    }
+
+    .stat-card {
+        padding: 24px;
+        text-align: center;
+    }
+
+    .stat-card h3 {
+        color: var(--galaxy-cyan);
+        font-size: 1.1rem;
+        margin-bottom: 8px;
+    }
+
+    .stat-card p {
+        color: var(--text-soft);
+        font-size: 0.95rem;
+    }
+
+    .section-card {
+        padding: 40px;
+        margin-bottom: 28px;
+    }
+
+    .section-card h2 {
+        font-family: 'Orbitron', sans-serif;
+        color: var(--galaxy-cyan);
+        margin-bottom: 18px;
+        font-size: 1.8rem;
+    }
+
+    .section-card p {
+        color: var(--text-soft);
+        line-height: 1.9;
+        font-size: 1.05rem;
+    }
+
+    .facts-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        margin-top: 20px;
+    }
+
+    .fact-card {
+        padding: 24px;
+    }
+
+    .fact-card h3 {
+        color: var(--galaxy-cyan);
+        margin-bottom: 10px;
+    }
+
+    .fact-card p {
+        color: var(--text-soft);
+        line-height: 1.7;
+    }
+
+    footer {
+        text-align: center;
+        padding: 45px 20px;
+        color: var(--text-soft);
+        border-top: 1px solid rgba(125,249,255,0.1);
+        position: relative;
+        z-index: 1;
+    }
+
+    @media(max-width:768px) {
+        nav { padding: 15px 20px; }
+        .nav-links { gap: 14px; }
+        .section-card { padding: 25px; }
+    }
+</style>
+
+</head>
+<body><canvas id="starfield"></canvas>
+
+<nav>
+    <div class="nav-logo">🌌 Orion Space</div>
+    <ul class="nav-links">
+        <nav>
+        <div class="nav-links">
+            <a href="Beranda.html" class=>Beranda</a>
+            <a href="Planet.html" class=>Planet</a>
+			<a href="Bimasakti.html" class=>Bimasakti</a>
+            <a href="Cosmic Challange.html" class=>Cosmic Challenge</a>
+            <a href="Name.html" class=>Planet Name Generator</a>
+            <a href="Tentang.html" class=>Tentang</a>
+        </div>
+    </nav>
+    </ul>
+</nav><section class="hero">
+    <div class="hero-image">
+        <img src="https://cdn.eso.org/images/large/colosimo-130705-012.jpg" alt="Galaksi Bima Sakti">
+    </div>
+    <div class="hero-tag">✦ GALAKSI RUMAH KITA ✦</div>
+    <h1>BIMA SAKTI</h1>
+    <p class="hero-sub">
+        Galaksi spiral berbatang tempat tata surya berada, rumah bagi lebih dari 100 miliar bintang, nebula, planet, dan pusat kosmik supermasif bernama Sagittarius A*.
+    </p>
+</section><main><div class="stats-grid">
+    <div class="stat-card"><h3>Diameter</h3><p>100.000–120.000 tahun cahaya</p></div>
+    <div class="stat-card"><h3>Jumlah Bintang</h3><p>100+ miliar</p></div>
+    <div class="stat-card"><h3>Lokasi Matahari</h3><p>Lengan Orion</p></div>
+    <div class="stat-card"><h3>Rotasi Galaksi</h3><p>225–250 juta tahun</p></div>
+    <div class="stat-card"><h3>Pusat Galaksi</h3><p>Sagittarius A*</p></div>
+</div>
+
+<div class="section-card">
+    <h2>🌠 Latar Belakang Kosmik</h2>
+    <p>
+        Bima Sakti terbentuk sekitar 13,6 miliar tahun lalu setelah Big Bang melalui penggabungan gas, debu kosmik, dan materi gelap yang dipengaruhi gravitasi. Seiring waktu, galaksi ini berkembang menjadi struktur spiral besar dengan lengan-lengan bercahaya yang dipenuhi miliaran bintang dan sistem planet.
+    </p>
+</div>
+
+<div class="section-card">
+    <h2>🌀 Struktur Galaksi</h2>
+    <p>
+        Bima Sakti adalah galaksi spiral berbatang dengan inti padat di pusatnya. Tata surya kita terletak di Lengan Orion, salah satu cabang spiralnya. Di pusat galaksi terdapat lubang hitam supermasif Sagittarius A* yang memiliki massa jutaan kali Matahari.
+    </p>
+</div>
+
+<div class="section-card">
+    <h2>🚀 Pentingnya bagi Ilmu Pengetahuan</h2>
+    <p>
+        Dengan mempelajari Bima Sakti, ilmuwan dapat memahami evolusi galaksi, pembentukan bintang, distribusi materi gelap, dan posisi manusia dalam alam semesta yang sangat luas.
+    </p>
+</div>
+
+<div class="section-card">
+    <h2>✨ Fakta Menarik Tentang Bima Sakti</h2>
+    <div class="facts-grid">
+        <div class="fact-card">
+            <h3>🌍 Rumah Tata Surya</h3>
+            <p>Matahari hanyalah satu dari miliaran bintang di galaksi ini.</p>
+        </div>
+        <div class="fact-card">
+            <h3>⭐ Cahaya Samar</h3>
+            <p>Dari Bumi, Bima Sakti terlihat seperti jalur putih di langit malam.</p>
+        </div>
+        <div class="fact-card">
+            <h3>🕳 Lubang Hitam Raksasa</h3>
+            <p>Sagittarius A* menjadi pusat gravitasi utama galaksi.</p>
+        </div>
+        <div class="fact-card">
+            <h3>🔭 Galaksi Bergerak</h3>
+            <p>Bima Sakti terus bergerak dan suatu hari diperkirakan bertabrakan dengan Andromeda.</p>
+        </div>
+    </div>
+</div>
+
+</main><footer>
+    <p>© 2026 Orion Space | Menjelajahi Keagungan Bima Sakti</p>
+</footer><script>
+const canvas = document.getElementById('starfield');
+const ctx = canvas.getContext('2d');
+let stars = [];
+
+function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+function createStars(count) {
+    stars = [];
+    for (let i = 0; i < count; i++) {
+        stars.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            r: Math.random() * 1.5,
+            a: Math.random()
+        });
+    }
+}
+
+function drawStars() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const s of stars) {
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255,255,255,${s.a})`;
+        ctx.fill();
+    }
+}
+
+function animate() {
+    drawStars();
+    requestAnimationFrame(animate);
+}
+
+resize();
+createStars(400);
+animate();
+window.addEventListener('resize', () => {
+    resize();
+    createStars(400);
+});
+</script></body>
+</html>
